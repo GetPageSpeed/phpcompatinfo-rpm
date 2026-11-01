@@ -2,8 +2,8 @@
 # http://opensource.org/licenses/MIT
 
 Name: phpcompatinfo
-Version: 7.2.6
-Release: 3%{?dist}
+Version: 7.2.7
+Release: 1%{?dist}
 Summary: Find the minimum version and the extensions required for a piece of PHP code to run
 
 License: BSD-3-clauses License
@@ -65,6 +65,9 @@ fi
 %{phar_dir}/%{name}.phar
 
 %changelog
+* Sun Nov 01 2026 Danila Vershinin <info@getpagespeed.com> 7.2.7-1
+- release 7.2.7
+
 * Thu Oct 29 2026 Danila Vershinin <info@getpagespeed.com> - 7.2.6-3
 - Obsolete EPEL's php-bartlett-PHP-CompatInfo (pre-rename upstream 5.x)
 
