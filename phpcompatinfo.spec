@@ -2,7 +2,7 @@
 # http://opensource.org/licenses/MIT
 
 Name: phpcompatinfo
-Version: 7.2.7
+Version: 7.2.8
 Release: 1%{?dist}
 Summary: Find the minimum version and the extensions required for a piece of PHP code to run
 
@@ -65,6 +65,9 @@ fi
 %{phar_dir}/%{name}.phar
 
 %changelog
+* Fri Dec 18 2026 Danila Vershinin <info@getpagespeed.com> 7.2.8-1
+- release 7.2.8
+
 * Sun Nov 01 2026 Danila Vershinin <info@getpagespeed.com> 7.2.7-1
 - release 7.2.7
 
