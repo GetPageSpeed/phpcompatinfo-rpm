@@ -94,6 +94,13 @@ jobs:
           ssh -o StrictHostKeyChecking=no $GPS_BUILD_USER@$GPS_BUILD_SERVER "mkdir
           -p ~/incoming/${CIRCLE_PROJECT_REPONAME}/${DISTRO}/${ARCH}/${CIRCLE_BRANCH}"
     - run:
+        name: Drop SRPMs the repo server would discard
+        command: |
+          case "${DISTRO}-${ARCH}" in
+            amzn2023-x86_64|el10-x86_64|el7-x86_64|el8-x86_64|el9-x86_64) ;;
+            *) rm -f ./*.src.rpm ;;
+          esac
+    - run:
         name: Deploy all RPMs to GetPageSpeed repo.
         command: >-
           scp -o StrictHostKeyChecking=no -q -r *.rpm $GPS_BUILD_USER@$GPS_BUILD_SERVER:~/incoming/${CIRCLE_PROJECT_REPONAME}/${DISTRO}/${ARCH}/${CIRCLE_BRANCH}/
@@ -213,6 +220,33 @@ workflows:
             - main
         requires:
         - build-el10-x86_64
+  build-deploy-fc45-x86_64:
+    jobs:
+    - build:
+        name: build-fc45-x86_64
+        context: build-deps
+        dist: fc45
+        filters:
+          branches:
+            only:
+            - main
+            - master
+            - stable
+            - main
+    - deploy:
+        name: deploy-fc45-x86_64
+        context: deploy
+        dist: fc45
+        arch: x86_64
+        filters:
+          branches:
+            only:
+            - main
+            - master
+            - stable
+            - main
+        requires:
+        - build-fc45-x86_64
   build-deploy-fc44-x86_64:
     jobs:
     - build:
@@ -240,33 +274,6 @@ workflows:
             - main
         requires:
         - build-fc44-x86_64
-  build-deploy-fc43-x86_64:
-    jobs:
-    - build:
-        name: build-fc43-x86_64
-        context: build-deps
-        dist: fc43
-        filters:
-          branches:
-            only:
-            - main
-            - master
-            - stable
-            - main
-    - deploy:
-        name: deploy-fc43-x86_64
-        context: deploy
-        dist: fc43
-        arch: x86_64
-        filters:
-          branches:
-            only:
-            - main
-            - master
-            - stable
-            - main
-        requires:
-        - build-fc43-x86_64
   build-deploy-amzn2-x86_64:
     jobs:
     - build:
