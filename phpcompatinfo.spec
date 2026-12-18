@@ -12,9 +12,19 @@ Source0: https://github.com/llaville/php-compatinfo/releases/download/%{version}
 
 BuildArch: noarch
 
+# Upstream 7.2.x runs on PHP 8.1 - 8.5 only (its phar refuses 8.6 and the
+# bundled compatinfo-db has no 8.6 config set); 7.3.x adds 8.6. Cap the 7.2
+# series so dnf picks php8.5 on distros that default to 8.6 (amzn2023). The
+# cap drops by itself once the cron bumps to 7.3, and check re-proves it.
+%global upstream_series %(echo %{version} | cut -d. -f1-2)
+%if "%{upstream_series}" == "7.2"
+BuildRequires: php-cli < 8.6
+Requires:  php-cli < 8.6
+%else
 BuildRequires: php-cli
-BuildRequires: php-pdo
 Requires:  php-cli
+%endif
+BuildRequires: php-pdo
 Requires:  php-pdo
 # EPEL ships the pre-rename upstream (5.x) as php-bartlett-PHP-CompatInfo with
 # the same /usr/bin/phpcompatinfo; hand it off instead of a file conflict.
@@ -54,7 +64,7 @@ EOF
 %check
 # Only run functional test when PHP runtime is new enough
 if php -r 'exit(version_compare(PHP_VERSION, "8.1", "<") ? 1 : 0);'; then
-    %{buildroot}%{_bindir}/%{name} --version >/dev/null 2>&1
+    %{buildroot}%{_bindir}/%{name} --version
 else
     echo "Skipping functional check: PHP < 8.1; binary integrity already verified by install step."
 fi
@@ -66,6 +76,8 @@ fi
 
 %changelog
 * Fri Dec 18 2026 Danila Vershinin <info@getpagespeed.com> 7.2.8-1
+- cap PHP below 8.6 for the 7.2 series (upstream supports 8.1 - 8.5);
+  amzn2023 now defaults to PHP 8.6
 - release 7.2.8
 
 * Sun Nov 01 2026 Danila Vershinin <info@getpagespeed.com> 7.2.7-1
