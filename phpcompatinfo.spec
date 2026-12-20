@@ -2,7 +2,7 @@
 # http://opensource.org/licenses/MIT
 
 Name: phpcompatinfo
-Version: 7.2.8
+Version: 7.2.9
 Release: 1%{?dist}
 Summary: Find the minimum version and the extensions required for a piece of PHP code to run
 
@@ -75,6 +75,9 @@ fi
 %{phar_dir}/%{name}.phar
 
 %changelog
+* Sun Dec 20 2026 Danila Vershinin <info@getpagespeed.com> 7.2.9-1
+- release 7.2.9
+
 * Fri Dec 18 2026 Danila Vershinin <info@getpagespeed.com> 7.2.8-1
 - cap PHP below 8.6 for the 7.2 series (upstream supports 8.1 - 8.5);
   amzn2023 now defaults to PHP 8.6
